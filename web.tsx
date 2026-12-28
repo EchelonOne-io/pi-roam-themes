@@ -29,8 +29,8 @@ import { messages } from "./messages.ts";
 import { themesPlugin } from "./plugin.ts";
 import { ColorTheme } from "./preferences.ts";
 import { rememberColorTheme, rememberedColorTheme } from "./remembered-theme.ts";
-import { CHOSEN_CUSTOM_THEME_COLOR, COLOR_THEME_ATTR } from "./theme-head.ts";
-import { getTheme, THEMES, type ThemeId } from "./themes.ts";
+import { CHOSEN_CUSTOM_THEME_COLOR, COLOR_SCHEME_ATTR, COLOR_THEME_ATTR } from "./theme-head.ts";
+import { getTheme, THEMES, type ThemeDefinition, type ThemeId } from "./themes.ts";
 
 const CURRENT = ["current"] as const;
 
@@ -68,15 +68,18 @@ function ColorThemeHold() {
 	useLayoutEffect(() => {
 		const root = document.documentElement;
 		const def = getTheme(themeId);
-		if (def.id === "default") {
+		if (def.id === "default" || def.colorScheme === null) {
 			root.removeAttribute(COLOR_THEME_ATTR);
+			root.removeAttribute(COLOR_SCHEME_ATTR);
 			syncThemeColor(null);
 		} else {
 			root.setAttribute(COLOR_THEME_ATTR, def.id);
+			root.setAttribute(COLOR_SCHEME_ATTR, def.colorScheme);
 			syncThemeColor(def.themeColor);
 		}
 		return () => {
 			root.removeAttribute(COLOR_THEME_ATTR);
+			root.removeAttribute(COLOR_SCHEME_ATTR);
 			syncThemeColor(null);
 		};
 	}, [themeId]);
@@ -99,14 +102,19 @@ function syncThemeColor(hex: string | null): void {
 	}
 }
 
+function themeLabel(item: ThemeDefinition, defaultLabel: string): string {
+	return item.id === "default" ? defaultLabel : item.label;
+}
+
 function ColorThemePicker(named: PreferenceControlProps) {
 	const [theme, set] = usePreference(ColorTheme);
 	const { t } = useMessages(messages);
+	const defaultLabel = t("defaultTheme");
 	return (
 		<PreferenceChoice
 			data={{ "data-preference-choice": ColorTheme.name }}
 			onPick={set}
-			options={THEMES.map((item) => ({ value: item.id, label: t(item.messageKey) }))}
+			options={THEMES.map((item) => ({ value: item.id, label: themeLabel(item, defaultLabel) }))}
 			value={theme}
 			{...named}
 		/>
@@ -121,11 +129,12 @@ function ColorThemeCommandsHold() {
 function ColorThemePage() {
 	const [theme, set] = usePreference(ColorTheme);
 	const { t } = useMessages(messages);
+	const defaultLabel = t("defaultTheme");
 	const action = useAction();
 	const query = useCommandMenuQuery();
 	return (
 		<CommandGroup title={messages.message("colorTheme")}>
-			{THEMES.map((item) => ({ item, label: t(item.messageKey) }))
+			{THEMES.map((item) => ({ item, label: themeLabel(item, defaultLabel) }))
 				.filter(({ label }) => rankLabel(query, label) > 0)
 				.map(({ item, label }) => (
 					<CommandItem

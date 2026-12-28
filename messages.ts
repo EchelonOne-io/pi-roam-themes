@@ -8,6 +8,5 @@ export const messages = themesPlugin.messages({
 		colorTheme: "Color theme",
 		colorThemeCommand: "Color theme",
 		defaultTheme: "Default (Pi Roam)",
-		githubDarkDimmed: "GitHub Dark Dimmed",
 	},
 });

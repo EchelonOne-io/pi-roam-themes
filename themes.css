@@ -4,84 +4,162 @@
  * both :root[data-color-scheme="dark"] and :root[data-color-scheme="light"].
  */
 
-:root[data-brandon-theme="github-dark-dimmed"][data-brandon-theme] {
-	color-scheme: dark;
-
+:root[data-brandon-theme][data-brandon-theme] {
 	/* Canvas & surfaces */
-	--semantic-color-background-canvas: #22272e;
-	--semantic-color-background-surface: #2d333b;
-	--semantic-color-background-activity: rgb(173 186 199 / 0.05);
-	--semantic-color-background-backdrop: rgb(28 33 40 / 0.55);
-	--semantic-color-background-media: #1c2128;
-	--semantic-color-background-scrim: rgb(28 33 40 / 0.6);
-	--semantic-color-background-scrim-hover: rgb(28 33 40 / 0.25);
-	--semantic-color-background-skeleton: #373e47;
+	--semantic-color-background-canvas: var(--bt-canvas);
+	--semantic-color-background-surface: var(--bt-surface);
+	--semantic-color-background-activity: color-mix(in srgb, var(--bt-text) 5%, transparent);
+	--semantic-color-background-backdrop: var(--bt-backdrop);
+	--semantic-color-background-media: var(--bt-media);
+	--semantic-color-background-scrim: var(--bt-scrim);
+	--semantic-color-background-scrim-hover: var(--bt-scrim-hover);
+	--semantic-color-background-skeleton: var(--bt-surface-2);
 
 	/* Ghost fills */
 	--semantic-color-background-fill-ghost: transparent;
-	--semantic-color-background-fill-ghost-hover: rgb(83 155 245 / 0.1);
-	--semantic-color-background-fill-ghost-active: rgb(83 155 245 / 0.18);
+	--semantic-color-background-fill-ghost-hover: color-mix(in srgb, var(--bt-accent-text) 10%, transparent);
+	--semantic-color-background-fill-ghost-active: color-mix(in srgb, var(--bt-accent-text) 18%, transparent);
 	--semantic-color-background-fill-ghost-information: transparent;
-	--semantic-color-background-fill-ghost-information-hover: rgb(83 155 245 / 0.1);
-	--semantic-color-background-fill-ghost-information-active: rgb(83 155 245 / 0.18);
+	--semantic-color-background-fill-ghost-information-hover: color-mix(in srgb, var(--bt-accent-text) 10%, transparent);
+	--semantic-color-background-fill-ghost-information-active: color-mix(
+		in srgb,
+		var(--bt-accent-text) 18%,
+		transparent
+	);
 	--semantic-color-background-fill-ghost-negative: transparent;
-	--semantic-color-background-fill-ghost-negative-hover: rgb(244 112 103 / 0.12);
-	--semantic-color-background-fill-ghost-negative-active: rgb(244 112 103 / 0.2);
+	--semantic-color-background-fill-ghost-negative-hover: color-mix(in srgb, var(--bt-negative) 12%, transparent);
+	--semantic-color-background-fill-ghost-negative-active: color-mix(in srgb, var(--bt-negative) 20%, transparent);
 	--semantic-color-background-fill-ghost-neutral: transparent;
-	--semantic-color-background-fill-ghost-neutral-hover: rgb(173 186 199 / 0.09);
-	--semantic-color-background-fill-ghost-neutral-active: rgb(173 186 199 / 0.16);
+	--semantic-color-background-fill-ghost-neutral-hover: color-mix(in srgb, var(--bt-text) 9%, transparent);
+	--semantic-color-background-fill-ghost-neutral-active: color-mix(in srgb, var(--bt-text) 16%, transparent);
 	--semantic-color-background-fill-ghost-positive: transparent;
-	--semantic-color-background-fill-ghost-positive-hover: rgb(87 171 90 / 0.12);
-	--semantic-color-background-fill-ghost-positive-active: rgb(87 171 90 / 0.2);
-	--semantic-color-background-fill-ghost-warning-hover: rgb(218 170 63 / 0.12);
-	--semantic-color-background-fill-ghost-warning-active: rgb(218 170 63 / 0.2);
+	--semantic-color-background-fill-ghost-positive-hover: color-mix(in srgb, var(--bt-positive) 12%, transparent);
+	--semantic-color-background-fill-ghost-positive-active: color-mix(in srgb, var(--bt-positive) 20%, transparent);
+	--semantic-color-background-fill-ghost-warning-hover: color-mix(in srgb, var(--bt-warning) 12%, transparent);
+	--semantic-color-background-fill-ghost-warning-active: color-mix(in srgb, var(--bt-warning) 20%, transparent);
 
 	/* Inverse fills */
-	--semantic-color-background-fill-inverse: #cdd9e5;
-	--semantic-color-background-fill-inverse-hover: #adbac7;
-	--semantic-color-background-fill-inverse-active: #909dab;
+	--semantic-color-background-fill-inverse: var(--bt-text);
+	--semantic-color-background-fill-inverse-hover: color-mix(in srgb, var(--bt-text) 85%, var(--bt-canvas));
+	--semantic-color-background-fill-inverse-active: color-mix(in srgb, var(--bt-text) 72%, var(--bt-canvas));
 
 	/* Primary fills */
-	--semantic-color-background-fill-primary: #316dca;
-	--semantic-color-background-fill-primary-hover: #4184e4;
-	--semantic-color-background-fill-primary-active: #539bf5;
-	--semantic-color-background-fill-primary-information: #316dca;
-	--semantic-color-background-fill-primary-information-hover: #4184e4;
-	--semantic-color-background-fill-primary-information-active: #539bf5;
-	--semantic-color-background-fill-primary-negative: #c93c37;
-	--semantic-color-background-fill-primary-negative-hover: #e5534b;
-	--semantic-color-background-fill-primary-negative-active: #f47067;
-	--semantic-color-background-fill-primary-neutral: #444c56;
-	--semantic-color-background-fill-primary-neutral-hover: #545d68;
-	--semantic-color-background-fill-primary-neutral-active: #636e7b;
-	--semantic-color-background-fill-primary-positive: #347d39;
-	--semantic-color-background-fill-primary-positive-hover: #46954a;
-	--semantic-color-background-fill-primary-positive-active: #57ab5a;
-	--semantic-color-background-fill-primary-warning: #966600;
-	--semantic-color-background-fill-primary-warning-hover: #ae7c14;
-	--semantic-color-background-fill-primary-warning-active: #c69026;
+	--semantic-color-background-fill-primary: var(--bt-accent-fill);
+	--semantic-color-background-fill-primary-hover: color-mix(in srgb, var(--bt-accent-fill) 86%, var(--bt-mix-shift));
+	--semantic-color-background-fill-primary-active: color-mix(in srgb, var(--bt-accent-fill) 74%, var(--bt-mix-shift));
+	--semantic-color-background-fill-primary-information: var(--bt-accent-fill);
+	--semantic-color-background-fill-primary-information-hover: color-mix(
+		in srgb,
+		var(--bt-accent-fill) 86%,
+		var(--bt-mix-shift)
+	);
+	--semantic-color-background-fill-primary-information-active: color-mix(
+		in srgb,
+		var(--bt-accent-fill) 74%,
+		var(--bt-mix-shift)
+	);
+	--semantic-color-background-fill-primary-negative: var(--bt-negative-fill);
+	--semantic-color-background-fill-primary-negative-hover: color-mix(
+		in srgb,
+		var(--bt-negative-fill) 86%,
+		var(--bt-mix-shift)
+	);
+	--semantic-color-background-fill-primary-negative-active: color-mix(
+		in srgb,
+		var(--bt-negative-fill) 74%,
+		var(--bt-mix-shift)
+	);
+	--semantic-color-background-fill-primary-neutral: var(--bt-border);
+	--semantic-color-background-fill-primary-neutral-hover: color-mix(
+		in srgb,
+		var(--bt-border) 84%,
+		var(--bt-mix-shift)
+	);
+	--semantic-color-background-fill-primary-neutral-active: color-mix(
+		in srgb,
+		var(--bt-border) 70%,
+		var(--bt-mix-shift)
+	);
+	--semantic-color-background-fill-primary-positive: var(--bt-positive-fill);
+	--semantic-color-background-fill-primary-positive-hover: color-mix(
+		in srgb,
+		var(--bt-positive-fill) 86%,
+		var(--bt-mix-shift)
+	);
+	--semantic-color-background-fill-primary-positive-active: color-mix(
+		in srgb,
+		var(--bt-positive-fill) 74%,
+		var(--bt-mix-shift)
+	);
+	--semantic-color-background-fill-primary-warning: var(--bt-warning-fill);
+	--semantic-color-background-fill-primary-warning-hover: color-mix(
+		in srgb,
+		var(--bt-warning-fill) 86%,
+		var(--bt-mix-shift)
+	);
+	--semantic-color-background-fill-primary-warning-active: color-mix(
+		in srgb,
+		var(--bt-warning-fill) 74%,
+		var(--bt-mix-shift)
+	);
 
 	/* Secondary fills */
-	--semantic-color-background-fill-secondary: #373e47;
-	--semantic-color-background-fill-secondary-hover: #444c56;
-	--semantic-color-background-fill-secondary-active: #4d5560;
-	--semantic-color-background-fill-secondary-information: #253752;
-	--semantic-color-background-fill-secondary-information-hover: #2c4263;
-	--semantic-color-background-fill-secondary-information-active: #334d74;
-	--semantic-color-background-fill-secondary-negative: #442326;
-	--semantic-color-background-fill-secondary-negative-hover: #522a2e;
-	--semantic-color-background-fill-secondary-negative-active: #613237;
-	--semantic-color-background-fill-secondary-positive: #213a28;
-	--semantic-color-background-fill-secondary-positive-hover: #284731;
-	--semantic-color-background-fill-secondary-positive-active: #2f543a;
-	--semantic-color-background-fill-secondary-warning: #3c321c;
-	--semantic-color-background-fill-secondary-warning-hover: #493d22;
-	--semantic-color-background-fill-secondary-warning-active: #574828;
+	--semantic-color-background-fill-secondary: var(--bt-surface-2);
+	--semantic-color-background-fill-secondary-hover: color-mix(in srgb, var(--bt-surface-2) 86%, var(--bt-text));
+	--semantic-color-background-fill-secondary-active: color-mix(in srgb, var(--bt-surface-2) 76%, var(--bt-text));
+	--semantic-color-background-fill-secondary-information: color-mix(
+		in srgb,
+		var(--bt-accent-text) 16%,
+		var(--bt-canvas)
+	);
+	--semantic-color-background-fill-secondary-information-hover: color-mix(
+		in srgb,
+		var(--bt-accent-text) 22%,
+		var(--bt-canvas)
+	);
+	--semantic-color-background-fill-secondary-information-active: color-mix(
+		in srgb,
+		var(--bt-accent-text) 28%,
+		var(--bt-canvas)
+	);
+	--semantic-color-background-fill-secondary-negative: color-mix(in srgb, var(--bt-negative) 16%, var(--bt-canvas));
+	--semantic-color-background-fill-secondary-negative-hover: color-mix(
+		in srgb,
+		var(--bt-negative) 22%,
+		var(--bt-canvas)
+	);
+	--semantic-color-background-fill-secondary-negative-active: color-mix(
+		in srgb,
+		var(--bt-negative) 28%,
+		var(--bt-canvas)
+	);
+	--semantic-color-background-fill-secondary-positive: color-mix(in srgb, var(--bt-positive) 16%, var(--bt-canvas));
+	--semantic-color-background-fill-secondary-positive-hover: color-mix(
+		in srgb,
+		var(--bt-positive) 22%,
+		var(--bt-canvas)
+	);
+	--semantic-color-background-fill-secondary-positive-active: color-mix(
+		in srgb,
+		var(--bt-positive) 28%,
+		var(--bt-canvas)
+	);
+	--semantic-color-background-fill-secondary-warning: color-mix(in srgb, var(--bt-warning) 16%, var(--bt-canvas));
+	--semantic-color-background-fill-secondary-warning-hover: color-mix(
+		in srgb,
+		var(--bt-warning) 22%,
+		var(--bt-canvas)
+	);
+	--semantic-color-background-fill-secondary-warning-active: color-mix(
+		in srgb,
+		var(--bt-warning) 28%,
+		var(--bt-canvas)
+	);
 
 	/* Selected & controls */
-	--semantic-color-background-fill-selected: #539bf5;
-	--semantic-color-background-fill-selected-hover: #6cb6ff;
-	--semantic-color-background-fill-selected-active: #96d0ff;
+	--semantic-color-background-fill-selected: var(--bt-accent-text);
+	--semantic-color-background-fill-selected-hover: color-mix(in srgb, var(--bt-accent-text) 86%, var(--bt-mix-shift));
+	--semantic-color-background-fill-selected-active: color-mix(in srgb, var(--bt-accent-text) 74%, var(--bt-mix-shift));
 	--semantic-color-background-checkbox: var(--semantic-color-background-fill-ghost-neutral);
 	--semantic-color-background-checkbox-hover: var(--semantic-color-background-fill-ghost-neutral-hover);
 	--semantic-color-background-checkbox-active: var(--semantic-color-background-fill-ghost-neutral-active);
@@ -99,41 +177,41 @@
 	--semantic-color-background-slider-track-hover: var(--semantic-color-background-fill-secondary-hover);
 	--semantic-color-background-slider-track-active: var(--semantic-color-background-fill-secondary-active);
 	--semantic-color-background-slider-track-endstop: var(--semantic-color-border-primary);
-	--semantic-color-background-switch: #545d68;
-	--semantic-color-background-switch-knob: #1c2128;
+	--semantic-color-background-switch: var(--bt-border);
+	--semantic-color-background-switch-knob: var(--bt-on-selected);
 	--semantic-color-background-switch-selected: var(--semantic-color-background-fill-selected);
 
 	/* Borders & focus */
-	--semantic-color-border-edge: rgb(205 217 229 / 0.12);
-	--semantic-color-border-primary: #444c56;
-	--semantic-color-border-secondary: #373e47;
-	--semantic-color-border-information: #4184e4;
-	--semantic-color-border-negative: #e5534b;
-	--semantic-color-border-positive: #46954a;
-	--semantic-color-border-warning: #c69026;
-	--semantic-color-focus-halo: rgb(83 155 245 / 0.45);
-	--semantic-color-focus-halo-negative: rgb(244 112 103 / 0.45);
-	--semantic-color-focus-ring: #539bf5;
-	--semantic-color-focus-ring-negative: #f47067;
-	--semantic-color-focus-ring-positive: #57ab5a;
-	--semantic-color-focus-ring-warning: #daaa3f;
+	--semantic-color-border-edge: color-mix(in srgb, var(--bt-text) 12%, transparent);
+	--semantic-color-border-primary: var(--bt-border);
+	--semantic-color-border-secondary: var(--bt-border-subtle);
+	--semantic-color-border-information: var(--bt-accent-text);
+	--semantic-color-border-negative: var(--bt-negative);
+	--semantic-color-border-positive: var(--bt-positive);
+	--semantic-color-border-warning: var(--bt-warning);
+	--semantic-color-focus-halo: color-mix(in srgb, var(--bt-accent-text) 45%, transparent);
+	--semantic-color-focus-halo-negative: color-mix(in srgb, var(--bt-negative) 45%, transparent);
+	--semantic-color-focus-ring: var(--bt-accent-text);
+	--semantic-color-focus-ring-negative: var(--bt-negative);
+	--semantic-color-focus-ring-positive: var(--bt-positive);
+	--semantic-color-focus-ring-warning: var(--bt-warning);
 
 	/* Text */
-	--semantic-color-text-primary: #adbac7;
-	--semantic-color-text-secondary: #768390;
-	--semantic-color-text-information: #539bf5;
-	--semantic-color-text-link: #539bf5;
-	--semantic-color-text-negative: #f47067;
-	--semantic-color-text-positive: #57ab5a;
-	--semantic-color-text-warning: #daaa3f;
-	--semantic-color-text-on-inverse-fill: #22272e;
-	--semantic-color-text-on-media: #cdd9e5;
-	--semantic-color-text-on-primary-fill: #ffffff;
-	--semantic-color-text-on-secondary-fill: #adbac7;
-	--semantic-color-text-on-secondary-fill-information: #6cb6ff;
-	--semantic-color-text-on-secondary-fill-negative: #ff938a;
-	--semantic-color-text-on-secondary-fill-positive: #6bc46d;
-	--semantic-color-text-on-secondary-fill-warning: #e3b341;
+	--semantic-color-text-primary: var(--bt-text);
+	--semantic-color-text-secondary: var(--bt-text-muted);
+	--semantic-color-text-information: var(--bt-accent-text);
+	--semantic-color-text-link: var(--bt-accent-text);
+	--semantic-color-text-negative: var(--bt-negative);
+	--semantic-color-text-positive: var(--bt-positive);
+	--semantic-color-text-warning: var(--bt-warning);
+	--semantic-color-text-on-inverse-fill: var(--bt-canvas);
+	--semantic-color-text-on-media: #f0f4f8;
+	--semantic-color-text-on-primary-fill: var(--bt-on-primary);
+	--semantic-color-text-on-secondary-fill: var(--bt-text);
+	--semantic-color-text-on-secondary-fill-information: var(--bt-accent-text);
+	--semantic-color-text-on-secondary-fill-negative: var(--bt-negative);
+	--semantic-color-text-on-secondary-fill-positive: var(--bt-positive);
+	--semantic-color-text-on-secondary-fill-warning: var(--bt-warning);
 
 	/* Icons */
 	--semantic-color-icon-primary: var(--semantic-color-text-primary);
@@ -150,35 +228,586 @@
 	--semantic-color-icon-on-secondary-fill-negative: var(--semantic-color-text-on-secondary-fill-negative);
 	--semantic-color-icon-on-secondary-fill-positive: var(--semantic-color-text-on-secondary-fill-positive);
 	--semantic-color-icon-on-secondary-fill-warning: var(--semantic-color-text-on-secondary-fill-warning);
-	--semantic-color-icon-on-selected-fill: #1c2128;
+	--semantic-color-icon-on-selected-fill: var(--bt-on-selected);
 	--semantic-color-icon-checkbox-indicator: var(--semantic-color-icon-on-selected-fill);
 	--semantic-color-icon-radio-indicator: var(--semantic-color-icon-on-selected-fill);
 
-	/* Code syntax highlighting (GitHub Dark Dimmed) */
-	--semantic-color-text-code: #adbac7;
-	--semantic-color-text-code-comment: #768390;
-	--semantic-color-text-code-function: #dcbdfb;
-	--semantic-color-text-code-keyword: #f47067;
-	--semantic-color-text-code-number: #6cb6ff;
-	--semantic-color-text-code-punctuation: #adbac7;
-	--semantic-color-text-code-string: #96d0ff;
-	--semantic-color-text-code-type: #f69d50;
-	--semantic-color-text-code-variable: #f69d50;
+	/* Code syntax highlighting */
+	--semantic-color-text-code: var(--bt-text);
+	--semantic-color-text-code-comment: var(--bt-text-muted);
+	--semantic-color-text-code-function: var(--bt-code-fn);
+	--semantic-color-text-code-keyword: var(--bt-code-kw);
+	--semantic-color-text-code-number: var(--bt-code-num);
+	--semantic-color-text-code-punctuation: var(--bt-text-muted);
+	--semantic-color-text-code-string: var(--bt-code-str);
+	--semantic-color-text-code-type: var(--bt-code-type);
+	--semantic-color-text-code-variable: var(--bt-code-var);
 
 	/* Conversation sender accents */
-	--semantic-color-text-message-sender-1: #539bf5;
-	--semantic-color-text-message-sender-2: #f47067;
-	--semantic-color-text-message-sender-3: #57ab5a;
-	--semantic-color-text-message-sender-4: #dcbdfb;
-	--semantic-color-text-message-sender-5: #6cb6ff;
-	--semantic-color-text-message-sender-6: #daaa3f;
+	--semantic-color-text-message-sender-1: var(--bt-accent-text);
+	--semantic-color-text-message-sender-2: var(--bt-negative);
+	--semantic-color-text-message-sender-3: var(--bt-positive);
+	--semantic-color-text-message-sender-4: var(--bt-code-fn);
+	--semantic-color-text-message-sender-5: var(--bt-code-num);
+	--semantic-color-text-message-sender-6: var(--bt-warning);
 
 	/* Logo */
-	--semantic-color-logo-earendil: #cdd9e5;
-	--semantic-color-logo-monochrome: #cdd9e5;
-	--semantic-color-logo-wordmark: #cdd9e5;
+	--semantic-color-logo-earendil: var(--bt-text);
+	--semantic-color-logo-monochrome: var(--bt-text);
+	--semantic-color-logo-wordmark: var(--bt-text);
 
 	/* Shadows */
-	--semantic-shadow-popup: 2px 4px 16px 0px rgb(0 0 0 / 0.45);
-	--semantic-shadow-sticky: 0px 4px 8px 0px rgb(0 0 0 / 0.2);
+	--semantic-shadow-popup: var(--bt-shadow-popup);
+	--semantic-shadow-sticky: var(--bt-shadow-sticky);
+}
+
+:root[data-brandon-theme][data-brandon-scheme="dark"] {
+	color-scheme: dark;
+	--bt-mix-shift: #ffffff;
+	--bt-on-primary: #ffffff;
+	--bt-on-selected: #111317;
+	--bt-media: #0a0c10;
+	--bt-backdrop: rgb(0 0 0 / 0.55);
+	--bt-scrim: rgb(0 0 0 / 0.6);
+	--bt-scrim-hover: rgb(0 0 0 / 0.25);
+	--bt-shadow-popup: 2px 4px 16px 0px rgb(0 0 0 / 0.45);
+	--bt-shadow-sticky: 0px 4px 8px 0px rgb(0 0 0 / 0.2);
+}
+
+:root[data-brandon-theme][data-brandon-scheme="light"] {
+	color-scheme: light;
+	--bt-mix-shift: #000000;
+	--bt-on-primary: #ffffff;
+	--bt-on-selected: #ffffff;
+	--bt-media: #111317;
+	--bt-backdrop: rgb(0 0 0 / 0.22);
+	--bt-scrim: rgb(0 0 0 / 0.48);
+	--bt-scrim-hover: rgb(0 0 0 / 0.18);
+	--bt-shadow-popup: 2px 4px 16px 0px rgb(0 0 0 / 0.14);
+	--bt-shadow-sticky: 0px 4px 8px 0px rgb(0 0 0 / 0.08);
+}
+
+/* 1. GitHub Dark Dimmed */
+:root[data-brandon-theme="github-dark-dimmed"] {
+	--bt-canvas: #22272e;
+	--bt-surface: #2d333b;
+	--bt-surface-2: #373e47;
+	--bt-border: #444c56;
+	--bt-border-subtle: #373e47;
+	--bt-text: #adbac7;
+	--bt-text-muted: #768390;
+	--bt-accent-fill: #316dca;
+	--bt-accent-text: #539bf5;
+	--bt-positive: #57ab5a;
+	--bt-positive-fill: #347d39;
+	--bt-warning: #daaa3f;
+	--bt-warning-fill: #966600;
+	--bt-negative: #f47067;
+	--bt-negative-fill: #c93c37;
+	--bt-code-fn: #dcbdfb;
+	--bt-code-kw: #f47067;
+	--bt-code-num: #6cb6ff;
+	--bt-code-str: #96d0ff;
+	--bt-code-type: #f69d50;
+	--bt-code-var: #f69d50;
+}
+
+/* 2. GitHub Dark */
+:root[data-brandon-theme="github-dark"] {
+	--bt-canvas: #0d1117;
+	--bt-surface: #161b22;
+	--bt-surface-2: #21262d;
+	--bt-border: #30363d;
+	--bt-border-subtle: #21262d;
+	--bt-text: #e6edf3;
+	--bt-text-muted: #8b949e;
+	--bt-accent-fill: #1f6feb;
+	--bt-accent-text: #58a6ff;
+	--bt-positive: #3fb950;
+	--bt-positive-fill: #238636;
+	--bt-warning: #d29922;
+	--bt-warning-fill: #9e6a03;
+	--bt-negative: #f85149;
+	--bt-negative-fill: #da3633;
+	--bt-code-fn: #d2a8ff;
+	--bt-code-kw: #ff7b72;
+	--bt-code-num: #79c0ff;
+	--bt-code-str: #a5d6ff;
+	--bt-code-type: #ffa657;
+	--bt-code-var: #ffa657;
+}
+
+/* 3. Catppuccin Mocha */
+:root[data-brandon-theme="catppuccin-mocha"] {
+	--bt-canvas: #1e1e2e;
+	--bt-surface: #181825;
+	--bt-surface-2: #313244;
+	--bt-border: #45475a;
+	--bt-border-subtle: #313244;
+	--bt-text: #cdd6f4;
+	--bt-text-muted: #a6adc8;
+	--bt-accent-fill: #3b69b8;
+	--bt-accent-text: #89b4fa;
+	--bt-positive: #a6e3a1;
+	--bt-positive-fill: #3d7d48;
+	--bt-warning: #f9e2af;
+	--bt-warning-fill: #9c7a26;
+	--bt-negative: #f38ba8;
+	--bt-negative-fill: #b83b5e;
+	--bt-code-fn: #89b4fa;
+	--bt-code-kw: #cba6f7;
+	--bt-code-num: #fab387;
+	--bt-code-str: #a6e3a1;
+	--bt-code-type: #f9e2af;
+	--bt-code-var: #f5c2e7;
+}
+
+/* 4. Catppuccin Macchiato */
+:root[data-brandon-theme="catppuccin-macchiato"] {
+	--bt-canvas: #24273a;
+	--bt-surface: #1e2030;
+	--bt-surface-2: #363a4f;
+	--bt-border: #494d64;
+	--bt-border-subtle: #363a4f;
+	--bt-text: #cad3f5;
+	--bt-text-muted: #a5adcb;
+	--bt-accent-fill: #3f67b5;
+	--bt-accent-text: #8aadf4;
+	--bt-positive: #a6da95;
+	--bt-positive-fill: #3d7a47;
+	--bt-warning: #eed49f;
+	--bt-warning-fill: #9a7728;
+	--bt-negative: #ed8796;
+	--bt-negative-fill: #b53f52;
+	--bt-code-fn: #8aadf4;
+	--bt-code-kw: #c6a0f6;
+	--bt-code-num: #f5a97f;
+	--bt-code-str: #a6da95;
+	--bt-code-type: #eed49f;
+	--bt-code-var: #f5bde6;
+}
+
+/* 5. Tokyo Night */
+:root[data-brandon-theme="tokyo-night"] {
+	--bt-canvas: #1a1b26;
+	--bt-surface: #16161e;
+	--bt-surface-2: #292e42;
+	--bt-border: #3b4261;
+	--bt-border-subtle: #292e42;
+	--bt-text: #c0caf5;
+	--bt-text-muted: #737aa2;
+	--bt-accent-fill: #3d59a1;
+	--bt-accent-text: #7aa2f7;
+	--bt-positive: #9ece6a;
+	--bt-positive-fill: #4e7d34;
+	--bt-warning: #e0af68;
+	--bt-warning-fill: #946c26;
+	--bt-negative: #f7768e;
+	--bt-negative-fill: #b83b55;
+	--bt-code-fn: #7aa2f7;
+	--bt-code-kw: #bb9af7;
+	--bt-code-num: #ff9e64;
+	--bt-code-str: #9ece6a;
+	--bt-code-type: #2ac3de;
+	--bt-code-var: #e0af68;
+}
+
+/* 6. Tokyo Night Storm */
+:root[data-brandon-theme="tokyo-night-storm"] {
+	--bt-canvas: #24283b;
+	--bt-surface: #1f2335;
+	--bt-surface-2: #292e42;
+	--bt-border: #3b4261;
+	--bt-border-subtle: #2f3549;
+	--bt-text: #c0caf5;
+	--bt-text-muted: #737aa2;
+	--bt-accent-fill: #3d59a1;
+	--bt-accent-text: #7aa2f7;
+	--bt-positive: #9ece6a;
+	--bt-positive-fill: #4e7d34;
+	--bt-warning: #e0af68;
+	--bt-warning-fill: #946c26;
+	--bt-negative: #f7768e;
+	--bt-negative-fill: #b83b55;
+	--bt-code-fn: #7aa2f7;
+	--bt-code-kw: #bb9af7;
+	--bt-code-num: #ff9e64;
+	--bt-code-str: #9ece6a;
+	--bt-code-type: #2ac3de;
+	--bt-code-var: #e0af68;
+}
+
+/* 7. Dracula */
+:root[data-brandon-theme="dracula"] {
+	--bt-canvas: #282a36;
+	--bt-surface: #21222c;
+	--bt-surface-2: #343746;
+	--bt-border: #44475a;
+	--bt-border-subtle: #343746;
+	--bt-text: #f8f8f2;
+	--bt-text-muted: #939bc2;
+	--bt-accent-fill: #7b52ab;
+	--bt-accent-text: #bd93f9;
+	--bt-positive: #50fa7b;
+	--bt-positive-fill: #248a47;
+	--bt-warning: #f1fa8c;
+	--bt-warning-fill: #8f8a1e;
+	--bt-negative: #ff5555;
+	--bt-negative-fill: #c43131;
+	--bt-code-fn: #50fa7b;
+	--bt-code-kw: #ff79c6;
+	--bt-code-num: #bd93f9;
+	--bt-code-str: #f1fa8c;
+	--bt-code-type: #8be9fd;
+	--bt-code-var: #ffb86c;
+}
+
+/* 8. One Dark Pro */
+:root[data-brandon-theme="one-dark-pro"] {
+	--bt-canvas: #282c34;
+	--bt-surface: #21252b;
+	--bt-surface-2: #2c313c;
+	--bt-border: #3e4451;
+	--bt-border-subtle: #323842;
+	--bt-text: #abb2bf;
+	--bt-text-muted: #7f848e;
+	--bt-accent-fill: #2c6aa0;
+	--bt-accent-text: #61afef;
+	--bt-positive: #98c379;
+	--bt-positive-fill: #4f7d3a;
+	--bt-warning: #e5c07b;
+	--bt-warning-fill: #99762d;
+	--bt-negative: #e06c75;
+	--bt-negative-fill: #b3404a;
+	--bt-code-fn: #61afef;
+	--bt-code-kw: #c678dd;
+	--bt-code-num: #d19a66;
+	--bt-code-str: #98c379;
+	--bt-code-type: #e5c07b;
+	--bt-code-var: #e06c75;
+}
+
+/* 9. Nord */
+:root[data-brandon-theme="nord"] {
+	--bt-canvas: #2e3440;
+	--bt-surface: #272c36;
+	--bt-surface-2: #3b4252;
+	--bt-border: #4c566a;
+	--bt-border-subtle: #3b4252;
+	--bt-text: #eceff4;
+	--bt-text-muted: #9aa5b8;
+	--bt-accent-fill: #5e81ac;
+	--bt-accent-text: #88c0d0;
+	--bt-positive: #a3be8c;
+	--bt-positive-fill: #5a7a47;
+	--bt-warning: #ebcb8b;
+	--bt-warning-fill: #9b7c37;
+	--bt-negative: #bf616a;
+	--bt-negative-fill: #99434b;
+	--bt-code-fn: #88c0d0;
+	--bt-code-kw: #81a1c1;
+	--bt-code-num: #b48ead;
+	--bt-code-str: #a3be8c;
+	--bt-code-type: #8fbcbb;
+	--bt-code-var: #d08770;
+}
+
+/* 10. Gruvbox Dark */
+:root[data-brandon-theme="gruvbox-dark"] {
+	--bt-canvas: #282828;
+	--bt-surface: #1d2021;
+	--bt-surface-2: #3c3836;
+	--bt-border: #504945;
+	--bt-border-subtle: #3c3836;
+	--bt-text: #ebdbb2;
+	--bt-text-muted: #a89984;
+	--bt-accent-fill: #458588;
+	--bt-accent-text: #83a598;
+	--bt-positive: #b8bb26;
+	--bt-positive-fill: #79740e;
+	--bt-warning: #fabd2f;
+	--bt-warning-fill: #b57614;
+	--bt-negative: #fb4934;
+	--bt-negative-fill: #cc241d;
+	--bt-code-fn: #b8bb26;
+	--bt-code-kw: #fb4934;
+	--bt-code-num: #d3869b;
+	--bt-code-str: #b8bb26;
+	--bt-code-type: #fabd2f;
+	--bt-code-var: #fe8019;
+}
+
+/* 11. Solarized Dark */
+:root[data-brandon-theme="solarized-dark"] {
+	--bt-canvas: #002b36;
+	--bt-surface: #073642;
+	--bt-surface-2: #0d4554;
+	--bt-border: #205968;
+	--bt-border-subtle: #0f4654;
+	--bt-text: #93a1a1;
+	--bt-text-muted: #657b83;
+	--bt-accent-fill: #1c6da6;
+	--bt-accent-text: #268bd2;
+	--bt-positive: #859900;
+	--bt-positive-fill: #647300;
+	--bt-warning: #b58900;
+	--bt-warning-fill: #8c6a00;
+	--bt-negative: #dc322f;
+	--bt-negative-fill: #b02523;
+	--bt-code-fn: #268bd2;
+	--bt-code-kw: #859900;
+	--bt-code-num: #d33682;
+	--bt-code-str: #2aa198;
+	--bt-code-type: #b58900;
+	--bt-code-var: #cb4b16;
+}
+
+/* 12. Rosé Pine */
+:root[data-brandon-theme="rose-pine"] {
+	--bt-canvas: #191724;
+	--bt-surface: #1f1d2e;
+	--bt-surface-2: #26233a;
+	--bt-border: #403d52;
+	--bt-border-subtle: #2a273f;
+	--bt-text: #e0def4;
+	--bt-text-muted: #908caa;
+	--bt-accent-fill: #7e5ea6;
+	--bt-accent-text: #c4a7e7;
+	--bt-positive: #9ccfd8;
+	--bt-positive-fill: #31748f;
+	--bt-warning: #f6c177;
+	--bt-warning-fill: #a67432;
+	--bt-negative: #eb6f92;
+	--bt-negative-fill: #b44365;
+	--bt-code-fn: #ebbcba;
+	--bt-code-kw: #31748f;
+	--bt-code-num: #c4a7e7;
+	--bt-code-str: #f6c177;
+	--bt-code-type: #9ccfd8;
+	--bt-code-var: #eb6f92;
+}
+
+/* 13. Rosé Pine Moon */
+:root[data-brandon-theme="rose-pine-moon"] {
+	--bt-canvas: #232136;
+	--bt-surface: #2a273f;
+	--bt-surface-2: #393552;
+	--bt-border: #44415a;
+	--bt-border-subtle: #393552;
+	--bt-text: #e0def4;
+	--bt-text-muted: #908caa;
+	--bt-accent-fill: #7e5ea6;
+	--bt-accent-text: #c4a7e7;
+	--bt-positive: #9ccfd8;
+	--bt-positive-fill: #3e8fb0;
+	--bt-warning: #f6c177;
+	--bt-warning-fill: #a67432;
+	--bt-negative: #eb6f92;
+	--bt-negative-fill: #b44365;
+	--bt-code-fn: #ea9a97;
+	--bt-code-kw: #3e8fb0;
+	--bt-code-num: #c4a7e7;
+	--bt-code-str: #f6c177;
+	--bt-code-type: #9ccfd8;
+	--bt-code-var: #eb6f92;
+}
+
+/* 14. Monokai Pro */
+:root[data-brandon-theme="monokai-pro"] {
+	--bt-canvas: #2d2a2e;
+	--bt-surface: #221f22;
+	--bt-surface-2: #403e41;
+	--bt-border: #5b595c;
+	--bt-border-subtle: #403e41;
+	--bt-text: #fcfcfa;
+	--bt-text-muted: #939293;
+	--bt-accent-fill: #a67c00;
+	--bt-accent-text: #ffd866;
+	--bt-positive: #a9dc76;
+	--bt-positive-fill: #5a8732;
+	--bt-warning: #fc9867;
+	--bt-warning-fill: #b05c2e;
+	--bt-negative: #ff6188;
+	--bt-negative-fill: #bd3558;
+	--bt-code-fn: #a9dc76;
+	--bt-code-kw: #ff6188;
+	--bt-code-num: #ab9df2;
+	--bt-code-str: #ffd866;
+	--bt-code-type: #78dce8;
+	--bt-code-var: #fc9867;
+}
+
+/* 15. Kanagawa */
+:root[data-brandon-theme="kanagawa"] {
+	--bt-canvas: #1f1f28;
+	--bt-surface: #16161d;
+	--bt-surface-2: #2a2a37;
+	--bt-border: #363646;
+	--bt-border-subtle: #2a2a37;
+	--bt-text: #dcd7ba;
+	--bt-text-muted: #8a8980;
+	--bt-accent-fill: #3b5d99;
+	--bt-accent-text: #7e9cd8;
+	--bt-positive: #98bb6c;
+	--bt-positive-fill: #567335;
+	--bt-warning: #e6c384;
+	--bt-warning-fill: #9c7b38;
+	--bt-negative: #e46876;
+	--bt-negative-fill: #b33b49;
+	--bt-code-fn: #7e9cd8;
+	--bt-code-kw: #957fb8;
+	--bt-code-num: #d27e99;
+	--bt-code-str: #98bb6c;
+	--bt-code-type: #7aa89f;
+	--bt-code-var: #ffa066;
+}
+
+/* 16. Ayu Dark */
+:root[data-brandon-theme="ayu-dark"] {
+	--bt-canvas: #0b0e14;
+	--bt-surface: #0f131a;
+	--bt-surface-2: #1c212b;
+	--bt-border: #2b3240;
+	--bt-border-subtle: #1c212b;
+	--bt-text: #bfbdb6;
+	--bt-text-muted: #6c7380;
+	--bt-accent-fill: #a37517;
+	--bt-accent-text: #e6b450;
+	--bt-positive: #aad94c;
+	--bt-positive-fill: #5f8220;
+	--bt-warning: #ffb454;
+	--bt-warning-fill: #b06e1e;
+	--bt-negative: #f07178;
+	--bt-negative-fill: #b83d46;
+	--bt-code-fn: #ffb454;
+	--bt-code-kw: #ff8f40;
+	--bt-code-num: #d2a6ff;
+	--bt-code-str: #aad94c;
+	--bt-code-type: #59c2ff;
+	--bt-code-var: #f07178;
+}
+
+/* 17. GitHub Light */
+:root[data-brandon-theme="github-light"] {
+	--bt-canvas: #ffffff;
+	--bt-surface: #f6f8fa;
+	--bt-surface-2: #eaeef2;
+	--bt-border: #d0d7de;
+	--bt-border-subtle: #e1e4e8;
+	--bt-text: #1f2328;
+	--bt-text-muted: #656d76;
+	--bt-accent-fill: #0969da;
+	--bt-accent-text: #0969da;
+	--bt-positive: #1a7f37;
+	--bt-positive-fill: #1f883d;
+	--bt-warning: #9a6700;
+	--bt-warning-fill: #9a6700;
+	--bt-negative: #cf222e;
+	--bt-negative-fill: #cf222e;
+	--bt-code-fn: #8250df;
+	--bt-code-kw: #cf222e;
+	--bt-code-num: #0550ae;
+	--bt-code-str: #0a3069;
+	--bt-code-type: #953800;
+	--bt-code-var: #953800;
+}
+
+/* 18. Catppuccin Latte */
+:root[data-brandon-theme="catppuccin-latte"] {
+	--bt-canvas: #eff1f5;
+	--bt-surface: #e6e9ef;
+	--bt-surface-2: #dce0e8;
+	--bt-border: #bcc0cc;
+	--bt-border-subtle: #ccd0da;
+	--bt-text: #4c4f69;
+	--bt-text-muted: #6c6f85;
+	--bt-accent-fill: #1e66f5;
+	--bt-accent-text: #1e66f5;
+	--bt-positive: #40a02b;
+	--bt-positive-fill: #40a02b;
+	--bt-warning: #df8e1d;
+	--bt-warning-fill: #c97a0e;
+	--bt-negative: #d20f39;
+	--bt-negative-fill: #d20f39;
+	--bt-code-fn: #1e66f5;
+	--bt-code-kw: #8839ef;
+	--bt-code-num: #fe640b;
+	--bt-code-str: #40a02b;
+	--bt-code-type: #df8e1d;
+	--bt-code-var: #ea76cb;
+}
+
+/* 19. Solarized Light */
+:root[data-brandon-theme="solarized-light"] {
+	--bt-canvas: #fdf6e3;
+	--bt-surface: #eee8d5;
+	--bt-surface-2: #e2dbc6;
+	--bt-border: #cfc7b2;
+	--bt-border-subtle: #e0d9c5;
+	--bt-text: #586e75;
+	--bt-text-muted: #839496;
+	--bt-accent-fill: #268bd2;
+	--bt-accent-text: #268bd2;
+	--bt-positive: #859900;
+	--bt-positive-fill: #738500;
+	--bt-warning: #b58900;
+	--bt-warning-fill: #a17900;
+	--bt-negative: #dc322f;
+	--bt-negative-fill: #dc322f;
+	--bt-code-fn: #268bd2;
+	--bt-code-kw: #859900;
+	--bt-code-num: #d33682;
+	--bt-code-str: #2aa198;
+	--bt-code-type: #b58900;
+	--bt-code-var: #cb4b16;
+}
+
+/* 20. Rosé Pine Dawn */
+:root[data-brandon-theme="rose-pine-dawn"] {
+	--bt-canvas: #faf4ed;
+	--bt-surface: #fffaf3;
+	--bt-surface-2: #f2e9e1;
+	--bt-border: #dfdad9;
+	--bt-border-subtle: #ebe3dc;
+	--bt-text: #575279;
+	--bt-text-muted: #797593;
+	--bt-accent-fill: #907aa9;
+	--bt-accent-text: #907aa9;
+	--bt-positive: #286983;
+	--bt-positive-fill: #286983;
+	--bt-warning: #ea9d34;
+	--bt-warning-fill: #c47e1d;
+	--bt-negative: #b4637a;
+	--bt-negative-fill: #b4637a;
+	--bt-code-fn: #d7827e;
+	--bt-code-kw: #286983;
+	--bt-code-num: #907aa9;
+	--bt-code-str: #ea9d34;
+	--bt-code-type: #56949f;
+	--bt-code-var: #b4637a;
+}
+
+/* 21. Gruvbox Light */
+:root[data-brandon-theme="gruvbox-light"] {
+	--bt-canvas: #fbf1c7;
+	--bt-surface: #f2e5bc;
+	--bt-surface-2: #ebdbb2;
+	--bt-border: #d5c4a1;
+	--bt-border-subtle: #e2d3ad;
+	--bt-text: #3c3836;
+	--bt-text-muted: #665c54;
+	--bt-accent-fill: #076678;
+	--bt-accent-text: #076678;
+	--bt-positive: #79740e;
+	--bt-positive-fill: #79740e;
+	--bt-warning: #b57614;
+	--bt-warning-fill: #b57614;
+	--bt-negative: #9d0006;
+	--bt-negative-fill: #9d0006;
+	--bt-code-fn: #79740e;
+	--bt-code-kw: #9d0006;
+	--bt-code-num: #8f3f71;
+	--bt-code-str: #79740e;
+	--bt-code-type: #b57614;
+	--bt-code-var: #af3a03;
 }

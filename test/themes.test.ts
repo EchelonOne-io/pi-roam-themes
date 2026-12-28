@@ -4,38 +4,50 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { COLOR_THEME_ATTR, THEME_HEAD_SCRIPT } from "../theme-head.ts";
+import { COLOR_SCHEME_ATTR, COLOR_THEME_ATTR, THEME_HEAD_SCRIPT } from "../theme-head.ts";
 import { DEFAULT_THEME_ID, getTheme, isThemeId, THEME_IDS, THEMES } from "../themes.ts";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 
 it("recognizes valid theme ids and rejects unknown values", () => {
-	assert.equal(isThemeId("default"), true);
-	assert.equal(isThemeId("github-dark-dimmed"), true);
+	for (const id of THEME_IDS) {
+		assert.equal(isThemeId(id), true, `expected ${id} to be valid`);
+	}
 	assert.equal(isThemeId("unknown"), false);
 	assert.equal(isThemeId(null), false);
 	assert.equal(isThemeId(undefined), false);
 });
 
-it("resolves theme definitions and defaults cleanly", () => {
+it("resolves all 22 theme definitions cleanly", () => {
 	assert.equal(DEFAULT_THEME_ID, "github-dark-dimmed");
-	const dimmed = getTheme("github-dark-dimmed");
-	assert.equal(dimmed.colorScheme, "dark");
-	assert.equal(dimmed.themeColor, "#22272e");
+	assert.equal(THEMES.length, 22);
 	assert.equal(THEMES.length, THEME_IDS.length);
+	for (const theme of THEMES) {
+		assert.equal(getTheme(theme.id), theme);
+		if (theme.id === "default") {
+			assert.equal(theme.colorScheme, null);
+			assert.equal(theme.themeColor, null);
+		} else {
+			assert.ok(theme.colorScheme === "dark" || theme.colorScheme === "light");
+			assert.match(theme.themeColor ?? "", /^#[0-9a-f]{6}$/i);
+		}
+	}
 });
 
-it("generates a syntactically valid head script referencing the custom attribute", () => {
+it("generates a syntactically valid head script referencing both custom attributes", () => {
 	assert.ok(THEME_HEAD_SCRIPT.includes(COLOR_THEME_ATTR));
+	assert.ok(THEME_HEAD_SCRIPT.includes(COLOR_SCHEME_ATTR));
 	assert.ok(THEME_HEAD_SCRIPT.includes("github-dark-dimmed"));
-	// Validate JS syntax without executing browser globals.
+	assert.ok(THEME_HEAD_SCRIPT.includes("catppuccin-mocha"));
+	assert.ok(THEME_HEAD_SCRIPT.includes("github-light"));
 	assert.doesNotThrow(() => new Function(THEME_HEAD_SCRIPT));
 });
 
-it("defines core Elanor semantic color overrides in themes.css", () => {
+it("defines a CSS rule in themes.css for every custom theme", () => {
 	const css = readFileSync(join(root, "themes.css"), "utf8");
-	assert.ok(css.includes(`[${COLOR_THEME_ATTR}="github-dark-dimmed"]`));
-	assert.ok(css.includes("--semantic-color-background-canvas: #22272e;"));
-	assert.ok(css.includes("--semantic-color-background-surface: #2d333b;"));
-	assert.ok(css.includes("--semantic-color-text-primary: #adbac7;"));
+	assert.ok(css.includes("--semantic-color-background-canvas: var(--bt-canvas);"));
+	for (const theme of THEMES) {
+		if (theme.id === "default") continue;
+		assert.ok(css.includes(`[${COLOR_THEME_ATTR}="${theme.id}"]`), `missing CSS rule for theme "${theme.id}"`);
+	}
 });
