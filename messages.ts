@@ -8,5 +8,13 @@ export const messages = themesPlugin.messages({
 		colorTheme: "Color theme",
 		colorThemeCommand: "Color theme",
 		defaultTheme: "Default (Pi Roam)",
+		themesSection: "Themes",
+		presetsHeading: "Presets",
+		darkPresets: "Dark",
+		lightPresets: "Light",
+		customColorsHeading: "Custom colors",
+		customColorsHint: "Override individual colors on top of the active preset.",
+		resetAll: "Reset colors",
+		resetOne: "Reset color",
 	},
 });

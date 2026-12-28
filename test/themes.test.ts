@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { it } from "node:test";
 import { fileURLToPath } from "node:url";
+import { isHexColor, normalizeHex, sanitizeOverrides } from "../color-overrides.ts";
 import { COLOR_SCHEME_ATTR, COLOR_THEME_ATTR, THEME_HEAD_SCRIPT } from "../theme-head.ts";
 import { DEFAULT_THEME_ID, getTheme, isThemeId, THEME_IDS, THEMES } from "../themes.ts";
 
@@ -18,20 +19,39 @@ it("recognizes valid theme ids and rejects unknown values", () => {
 	assert.equal(isThemeId(undefined), false);
 });
 
-it("resolves all 22 theme definitions cleanly", () => {
+it("resolves all 22 theme definitions with valid swatches cleanly", () => {
 	assert.equal(DEFAULT_THEME_ID, "github-dark-dimmed");
 	assert.equal(THEMES.length, 22);
 	assert.equal(THEMES.length, THEME_IDS.length);
 	for (const theme of THEMES) {
 		assert.equal(getTheme(theme.id), theme);
+		assert.equal(theme.swatches.length, 4);
+		for (const hex of theme.swatches) {
+			assert.equal(isHexColor(hex), true, `invalid swatch ${hex} on ${theme.id}`);
+		}
 		if (theme.id === "default") {
 			assert.equal(theme.colorScheme, null);
 			assert.equal(theme.themeColor, null);
 		} else {
 			assert.ok(theme.colorScheme === "dark" || theme.colorScheme === "light");
-			assert.match(theme.themeColor ?? "", /^#[0-9a-f]{6}$/i);
+			assert.equal(isHexColor(theme.themeColor), true);
 		}
 	}
+});
+
+it("normalizes and sanitizes custom color overrides", () => {
+	assert.equal(normalizeHex("#abc"), "#aabbcc");
+	assert.equal(normalizeHex("22272E"), "#22272e");
+	assert.equal(normalizeHex("not-a-color"), null);
+	assert.deepEqual(
+		sanitizeOverrides({
+			canvas: "#112233",
+			accent: "#AABBCC",
+			border: "invalid",
+			unknownKey: "#ffffff",
+		}),
+		{ canvas: "#112233", accent: "#aabbcc" },
+	);
 });
 
 it("generates a syntactically valid head script referencing both custom attributes", () => {

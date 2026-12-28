@@ -1,5 +1,5 @@
-// Web facet: applies the active color theme, adds it to Settings -> Preferences -> Appearance,
-// and exposes a "Color theme" command in the command palette.
+// Web facet: applies the active color theme + overrides, adds the "Themes" tab in Your settings,
+// adds the Color theme row in Preferences -> Appearance, and exposes the "Color theme" command.
 
 import "./themes.css";
 
@@ -21,16 +21,30 @@ import { CommandGroup, CommandItem, useCommandMenuQuery } from "@earendil-works/
 import {
 	PreferenceChoice,
 	type PreferenceControlProps,
+	preferenceSection,
 	preferenceView,
 	usePreference,
 } from "@earendil-works/pi-roam/v1/web/preferences";
 import { useLayoutEffect, useState } from "react";
+import {
+	applyColorOverrides,
+	type ColorOverridesValue,
+	clearColorOverrides,
+	isHexColor,
+	sanitizeOverrides,
+} from "./color-overrides.ts";
 import { messages } from "./messages.ts";
 import { themesPlugin } from "./plugin.ts";
-import { ColorTheme } from "./preferences.ts";
-import { rememberColorTheme, rememberedColorTheme } from "./remembered-theme.ts";
+import { ColorOverrides, ColorTheme } from "./preferences.ts";
+import {
+	rememberColorOverrides,
+	rememberColorTheme,
+	rememberedColorOverrides,
+	rememberedColorTheme,
+} from "./remembered-theme.ts";
 import { CHOSEN_CUSTOM_THEME_COLOR, COLOR_SCHEME_ATTR, COLOR_THEME_ATTR } from "./theme-head.ts";
 import { getTheme, THEMES, type ThemeDefinition, type ThemeId } from "./themes.ts";
+import { ThemesSection } from "./themes-section.tsx";
 
 const CURRENT = ["current"] as const;
 
@@ -45,6 +59,12 @@ export default defineFacet((_host, self) => {
 	pageHold(self, ColorThemeHold);
 	command(self, ChangeColorTheme);
 	pageHold(self, ColorThemeCommandsHold);
+	preferenceSection(self, {
+		name: "themes",
+		title: messages.message("themesSection"),
+		icon: AutoAwesomeIcon,
+		component: ThemesSection,
+	});
 	preferenceView(self, {
 		preference: ColorTheme,
 		title: messages.message("colorTheme"),
@@ -54,35 +74,62 @@ export default defineFacet((_host, self) => {
 });
 
 function ColorThemeHold() {
-	const hold = useHeld(MyPreferences, { key: ColorTheme.name }, CURRENT);
-	const current = hold.kind === "ready" ? hold.held.data.current : undefined;
-	const [known, setKnown] = useState<ThemeId>(rememberedColorTheme);
-	const live = current === undefined ? undefined : readPreferenceValue(ColorTheme, current);
-	if (live !== undefined && live !== known) setKnown(live);
-	const themeId = live ?? known;
+	const themeHold = useHeld(MyPreferences, { key: ColorTheme.name }, CURRENT);
+	const overridesHold = useHeld(MyPreferences, { key: ColorOverrides.name }, CURRENT);
+
+	const themeCurrent = themeHold.kind === "ready" ? themeHold.held.data.current : undefined;
+	const overridesCurrent = overridesHold.kind === "ready" ? overridesHold.held.data.current : undefined;
+
+	const [knownTheme, setKnownTheme] = useState<ThemeId>(rememberedColorTheme);
+	const [knownOverrides, setKnownOverrides] = useState<ColorOverridesValue>(rememberedColorOverrides);
+
+	const liveTheme = themeCurrent === undefined ? undefined : readPreferenceValue(ColorTheme, themeCurrent);
+	const liveOverrides =
+		overridesCurrent === undefined
+			? undefined
+			: sanitizeOverrides(readPreferenceValue(ColorOverrides, overridesCurrent));
+
+	if (liveTheme !== undefined && liveTheme !== knownTheme) setKnownTheme(liveTheme);
+	const liveOverridesKey = liveOverrides === undefined ? undefined : JSON.stringify(liveOverrides);
+	const knownOverridesKey = JSON.stringify(knownOverrides);
+	if (liveOverrides !== undefined && liveOverridesKey !== knownOverridesKey) setKnownOverrides(liveOverrides);
+
+	const themeId = liveTheme ?? knownTheme;
+	const activeOverrides = liveOverrides ?? knownOverrides;
+	const activeOverridesKey = JSON.stringify(activeOverrides);
 
 	useLayoutEffect(() => {
-		if (live !== undefined) rememberColorTheme(live);
-	}, [live]);
+		if (liveTheme !== undefined) rememberColorTheme(liveTheme);
+	}, [liveTheme]);
 
 	useLayoutEffect(() => {
+		if (liveOverridesKey !== undefined) {
+			rememberColorOverrides(sanitizeOverrides(JSON.parse(liveOverridesKey)));
+		}
+	}, [liveOverridesKey]);
+
+	useLayoutEffect(() => {
+		const parsedOverrides = sanitizeOverrides(JSON.parse(activeOverridesKey));
 		const root = document.documentElement;
 		const def = getTheme(themeId);
-		if (def.id === "default" || def.colorScheme === null) {
+		const isDefault = def.id === "default" || def.colorScheme === null;
+		if (isDefault) {
 			root.removeAttribute(COLOR_THEME_ATTR);
 			root.removeAttribute(COLOR_SCHEME_ATTR);
-			syncThemeColor(null);
 		} else {
 			root.setAttribute(COLOR_THEME_ATTR, def.id);
 			root.setAttribute(COLOR_SCHEME_ATTR, def.colorScheme);
-			syncThemeColor(def.themeColor);
 		}
+		applyColorOverrides(root, parsedOverrides, isDefault);
+		const barHex = isHexColor(parsedOverrides.canvas) ? parsedOverrides.canvas : def.themeColor;
+		syncThemeColor(barHex);
 		return () => {
 			root.removeAttribute(COLOR_THEME_ATTR);
 			root.removeAttribute(COLOR_SCHEME_ATTR);
+			clearColorOverrides(root);
 			syncThemeColor(null);
 		};
-	}, [themeId]);
+	}, [themeId, activeOverridesKey]);
 
 	return null;
 }

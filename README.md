@@ -31,7 +31,8 @@
 
 Plus **Default (Pi Roam)** to fall back to Pi Roam's built-in System / Light / Dark palette.
 
-## Switching themes
+## Switching and customizing themes
 
-- Open **Your settings → Preferences → Appearance → Color theme**
-- Or open the command palette and run **Color theme**
+- Open **Your settings → Themes** for preset color swatches and live color pickers (Canvas, Surface, Elevated surface, Border, Primary text, Muted text, Accent, Positive, Warning, Negative) with per-color and global reset.
+- Open **Your settings → Preferences → Appearance → Color theme** for quick preset selection.
+- Or open the command palette and run **Color theme**.

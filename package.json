@@ -1,6 +1,6 @@
 {
 	"name": "brandon-themes",
-	"version": "0.2.0",
+	"version": "0.3.0",
 	"description": "21 custom color themes for Pi Roam (GitHub Dark Dimmed, Catppuccin, Tokyo Night, Dracula, Nord, Gruvbox, Rosé Pine, and more).",
 	"keywords": [
 		"pi-roam-plugin"
